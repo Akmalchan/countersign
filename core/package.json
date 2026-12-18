@@ -4,7 +4,8 @@
   "type": "module",
   "description": "Countersign live backend: Glasser-powered vendor intel + the deterministic check engine.",
   "scripts": {
-    "start": "node --env-file-if-exists=.env server.mjs"
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test 'test/**/*.test.mjs'"
   },
   "engines": {
     "node": ">=22.12"

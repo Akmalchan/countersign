@@ -33,7 +33,7 @@ export function assistantFor(c, company) {
 }
 
 /** Browser call: record that it started, hand the browser the assistant to run. */
-export async function startWebCallback(c, { userId, vendor, company = 'Blaze' }) {
+export async function startWebCallback(c, { userId, vendor, company = 'Acme Robotics' }) {
   if (!process.env.VAPI_PUBLIC_KEY) throw Object.assign(new Error('Add VAPI_PUBLIC_KEY to core/.env and restart.'), { code: 400 });
   const plan = callPlan(c, vendor);
   const assistant = assistantFor(c, company);
@@ -96,7 +96,7 @@ async function vapi(path, init = {}) {
 }
 
 /** Start the call for a case. Mutates and saves the case; resolves once the call is placed. */
-export async function startCallback(c, { userId, vendor, company = 'Blaze' }) {
+export async function startCallback(c, { userId, vendor, company = 'Acme Robotics' }) {
   const cfg = callConfig();
   if (!cfg.ready) throw Object.assign(new Error('Calling isn’t set up: add VAPI_API_KEY and VAPI_PHONE_NUMBER_ID to core/.env and restart.'), { code: 400 });
   if (['calling', 'ringing', 'in-progress', 'queued'].includes(c.callback?.status)) throw Object.assign(new Error('A call is already in progress for this bill.'), { code: 409 });

@@ -117,14 +117,14 @@ async function api(req, res, path) {
         if (body.done) return send(res, 200, await finishWebCallback(c, body));
         if (c.check?.score?.band === 'clear' && !c.callback) return send(res, 400, { error: 'This bill is clear; calls are for HOLD and STOP bills.' });
         const vendor = (await db.get('vendors')).find((v) => v.key === c.vendorKey);
-        return send(res, 200, await startWebCallback(c, { userId: body.userId, vendor, company: process.env.COMPANY_NAME || 'Blaze' }));
+        return send(res, 200, await startWebCallback(c, { userId: body.userId, vendor, company: process.env.COMPANY_NAME || 'Acme Robotics' }));
       } catch (e) { return send(res, e.code ?? 502, { error: e.message }); }
     }
     if (seg[3] === 'call' && m === 'POST') {
       await requireUser(body.userId);
       if (c.check?.score?.band === 'clear' && !c.callback) return send(res, 400, { error: 'This bill is clear; calls are for HOLD and STOP bills.' });
       const vendor = (await db.get('vendors')).find((v) => v.key === c.vendorKey);
-      try { return send(res, 200, await startCallback(c, { userId: body.userId, vendor, company: process.env.COMPANY_NAME || 'Blaze' })); }
+      try { return send(res, 200, await startCallback(c, { userId: body.userId, vendor, company: process.env.COMPANY_NAME || 'Acme Robotics' })); }
       catch (e) { return send(res, e.code ?? 502, { error: e.message }); }
     }
     if (seg[3] === 'recheck' && m === 'POST') {

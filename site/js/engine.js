@@ -92,7 +92,8 @@ function checkLookalike(inv, vendor) {
     return { status: 'pass', finding: `Sent from ${sender}, the vendor's real domain`, why: `registrable(${sender}) = ${registrable(vendor.domain)}`, evidence };
   }
   const brand = normalizeLabel(vendor.domain.split('.')[0]);
-  const labels = sender.split('.').flatMap((l) => l.split('-')).map(normalizeLabel);
+  // Whole labels and their hyphen parts, so hyphenated brands (acme-supply) are compared too.
+  const labels = sender.split('.').flatMap((l) => [l, ...l.split('-')]).map(normalizeLabel);
   const best = Math.min(...labels.map((l) => (l.includes(brand) ? 0 : levenshtein(l, brand))));
   if (best <= 2) {
     return {

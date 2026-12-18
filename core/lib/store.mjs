@@ -15,8 +15,8 @@ const DEFAULTS = {
   vendors: Object.entries(VENDORS).map(([key, v]) => ({ key, ...v, createdAt: '2026-01-05T09:00:00Z' })),
   users: [
     { id: 'u-akmal', name: 'Akmal Shovkatov', role: 'Controller' },
-    { id: 'u-dias', name: 'Dias Almat', role: 'CFO' },
-    { id: 'u-andrii', name: 'Andrii Drok', role: 'AP Specialist' },
+    { id: 'u-sam', name: 'Sam Rivera', role: 'CFO' },
+    { id: 'u-jordan', name: 'Jordan Lee', role: 'AP Specialist' },
   ],
   policy: {
     companyDomain: 'acme-robotics.com',
