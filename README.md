@@ -9,7 +9,7 @@ your own records and live company data, shows the proof, and **never pays on its
 
 > AI can read a bill. It can't be accountable for paying it.
 
-Built at *Build Something AI Cannot Do Alone* @ Cal, October 2026.
+🏆 **1st place, Glasser track** at *Build Something AI Cannot Do Alone* @ Cal (UC Berkeley), October 2026.
 
 ---
 
